@@ -1,0 +1,25 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Order confirmed | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="summary-card success-state">
+        <div class="success-icon">&#10003;</div>
+        <p class="eyebrow">Order confirmed</p>
+        <h1 style="margin: 0; color: var(--navy);">Thank you, {{ username }}!</h1>
+        <p style="color: var(--muted);">Your order is on its way.</p>
+        <div style="margin: 24px auto; max-width: 420px; text-align: left;">
+            <div class="summary-row">
+                <span>Delivery address</span>
+                <strong>{{ customer.address|default:"Address not provided" }}</strong>
+            </div>
+            <div class="summary-row">
+                <span>Order total</span>
+                <strong>₹{{ total_price }}</strong>
+            </div>
+        </div>
+        <a class="button button-primary" href="{% url 'index' %}">Back to home</a>
+    </section>
+</main>
+{% endblock %}

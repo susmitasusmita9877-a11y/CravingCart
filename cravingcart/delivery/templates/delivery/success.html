@@ -1,0 +1,14 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Sign in successful | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="summary-card success-state">
+        <div class="success-icon">&#10003;</div>
+        <h1 style="margin: 0; color: var(--navy);">Login successful</h1>
+        <p>Welcome back to Craving Cart.</p>
+        <a class="button button-primary" href="{% url 'index' %}">Continue</a>
+    </section>
+</main>
+{% endblock %}

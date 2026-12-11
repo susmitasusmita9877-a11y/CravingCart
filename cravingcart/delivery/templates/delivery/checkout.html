@@ -1,0 +1,105 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Checkout | Craving Cart{% endblock %}
+
+{% block extra_head %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Secure checkout</p>
+            <h1>Payment</h1>
+            <p>Review your order before completing payment.</p>
+        </div>
+    </div>
+    {% if error %}
+        <div class="empty-state">
+            <div>
+                <h2>Checkout unavailable</h2>
+                <p class="alert">{{ error }}</p>
+                {% if username %}
+                    <a class="button button-secondary" href="{% url 'show_cart' username %}">Return to cart</a>
+                {% else %}
+                    <a class="button button-secondary" href="{% url 'index' %}">Return home</a>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="content-grid">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td><strong>{{ item.name }}</strong></td>
+                                <td>₹{{ item.price }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <aside class="summary-card">
+                <p class="eyebrow">Order summary</p>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>₹{{ total_price }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>Included</strong>
+                </div>
+                <p class="summary-total">Total ₹{{ total_price }}</p>
+                <button class="button button-primary" id="rzp-button" type="button" style="width: 100%;">Pay securely</button>
+            </aside>
+        </div>
+    {% endif %}
+</main>
+
+{% if not error %}
+<form id="payment-verification" action="{% url 'verify_payment' username %}" method="post" hidden>
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature">
+</form>
+<script>
+    var options = {
+        "key": "{{ razorpay_key_id }}",
+        "amount": "{{ amount_paisa }}",
+        "currency": "INR",
+        "name": "Craving Cart",
+        "description": "Order Payment",
+        "order_id": "{{ order_id }}",
+        "handler": function (response) {
+            var form = document.getElementById("payment-verification");
+            form.elements["razorpay_payment_id"].value = response.razorpay_payment_id;
+            form.elements["razorpay_order_id"].value = response.razorpay_order_id;
+            form.elements["razorpay_signature"].value = response.razorpay_signature;
+            form.submit();
+        },
+        "prefill": {
+            "name": "{{ username }}",
+            "email": "{{ customer.email|escapejs }}",
+            "contact": "{{ customer.mobile|escapejs }}"
+        },
+        "theme": {
+            "color": "#ff5a36"
+        }
+    };
+    var rzp = new Razorpay(options);
+    document.getElementById("rzp-button").onclick = function(e) {
+        rzp.open();
+        e.preventDefault();
+    };
+</script>
+{% endif %}
+{% endblock %}

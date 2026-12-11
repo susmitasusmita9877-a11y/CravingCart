@@ -1,0 +1,78 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Your cart | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Your order</p>
+            <h1>Cart</h1>
+            <p>Review items selected for {{ username }}.</p>
+        </div>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="cart-confirmation" role="status">
+                <span class="cart-confirmation-icon" aria-hidden="true">&#10003;</span>
+                <p>{{ message }}</p>
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% if itemList %}
+        <div class="content-grid">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in itemList %}
+                            <tr>
+                                <td><img class="table-image" src="{{ item.picture }}" alt="{{ item.name }}"></td>
+                                <td><strong>{{ item.name }}</strong></td>
+                                <td>{{ item.description }}</td>
+                                <td>₹{{ item.price }}</td>
+                                <td>
+                                    <form class="table-actions" action="{% url 'remove_from_cart' item.id username %}" method="post">
+                                        {% csrf_token %}
+                                        <button class="button button-danger button-small" type="submit" aria-label="Remove {{ item.name }} from cart">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <aside class="summary-card">
+                <p class="eyebrow">Order summary</p>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>₹{{ total_price }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>Included</strong>
+                </div>
+                <p class="summary-total">Total ₹{{ total_price }}</p>
+                <form action="{% url 'checkout' username %}" method="get">
+                    <button class="button button-primary" type="submit" style="width: 100%;">Continue to checkout</button>
+                </form>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div>
+                <h2>Your cart is empty</h2>
+                <p>Browse a restaurant menu to add something delicious.</p>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

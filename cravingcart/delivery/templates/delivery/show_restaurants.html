@@ -1,0 +1,59 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Restaurant management | Craving Cart{% endblock %}
+
+{% block nav_actions %}
+<a class="button button-primary button-small" href="{% url 'open_add_restaurant' %}">Add restaurant</a>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Restaurant directory</p>
+            <h1>Manage restaurants</h1>
+            <p>Update listings, ratings, and menu availability.</p>
+        </div>
+    </div>
+    {% if restaurantList %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Restaurant</th>
+                        <th>Picture</th>
+                        <th>Cuisine</th>
+                        <th>Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in restaurantList %}
+                        <tr>
+                            <td><strong>{{ r.name }}</strong></td>
+                            <td><img class="table-image" src="{{ r.picture }}" alt="{{ r.name }}"></td>
+                            <td>{{ r.cuisine }}</td>
+                            <td><span class="rating">&#9733; {{ r.rating }}</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="button button-secondary button-small" href="{% url 'open_update_restaurant' r.id %}">Edit</a>
+                                    <a class="button button-success button-small" href="{% url 'open_update_menu' r.id %}">Menu</a>
+                                    <a class="button button-danger button-small" href="{% url 'delete_restaurant' r.id %}">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div>
+                <h2>No restaurants yet</h2>
+                <p>Add your first restaurant to get started.</p>
+                <a class="button button-primary" href="{% url 'open_add_restaurant' %}">Add restaurant</a>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

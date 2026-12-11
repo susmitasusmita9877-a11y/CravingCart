@@ -1,0 +1,48 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Create account | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <aside class="auth-aside">
+            <p class="eyebrow" style="color: #fff;">Craving Cart</p>
+            <h2>Good food is closer than you think.</h2>
+            <p>Create your account and start exploring local menus.</p>
+        </aside>
+        <div class="auth-content">
+            <h1>Create account</h1>
+            <p>Join the table in less than a minute.</p>
+            <form action="{% url 'signup' %}" method="post">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" type="text" name="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" name="password" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" name="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="mobile">Mobile</label>
+                        <input id="mobile" type="text" name="mobile" required>
+                    </div>
+                    <div class="field field-full">
+                        <label for="address">Delivery address</label>
+                        <textarea id="address" name="address" required></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="button button-secondary" href="{% url 'open_signin' %}">Already have an account?</a>
+                    <button class="button button-primary" type="submit">Create account</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

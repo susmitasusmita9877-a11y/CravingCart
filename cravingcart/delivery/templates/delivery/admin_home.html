@@ -1,0 +1,43 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Admin dashboard | Craving Cart{% endblock %}
+
+{% block nav_actions %}
+<a class="button button-secondary button-small" href="{% url 'open_add_restaurant' %}">Add restaurant</a>
+<a class="button button-primary button-small" href="{% url 'open_show_restaurant' %}">Manage</a>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Control center</p>
+            <h1>Admin dashboard</h1>
+            <p>Manage restaurants and keep every menu up to date.</p>
+        </div>
+    </div>
+    <section class="dashboard-grid" aria-label="Admin actions">
+        <a class="dashboard-card" href="{% url 'open_add_restaurant' %}">
+            <span class="icon">+</span>
+            <div>
+                <h2>Add restaurant</h2>
+                <p>Create a new restaurant profile.</p>
+            </div>
+        </a>
+        <a class="dashboard-card" href="{% url 'open_show_restaurant' %}">
+            <span class="icon">&#9776;</span>
+            <div>
+                <h2>Restaurant directory</h2>
+                <p>Update details, menus, and listings.</p>
+            </div>
+        </a>
+        <a class="dashboard-card" href="/admin/">
+            <span class="icon">&#9881;</span>
+            <div>
+                <h2>Django admin</h2>
+                <p>Access the database administration tools.</p>
+            </div>
+        </a>
+    </section>
+</main>
+{% endblock %}

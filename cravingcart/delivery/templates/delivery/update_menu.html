@@ -1,0 +1,87 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}{{ restaurant.name }} menu | Craving Cart{% endblock %}
+
+{% block nav_actions %}
+<a class="button button-secondary button-small" href="{% url 'open_show_restaurant' %}">Restaurant list</a>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Menu management</p>
+            <h1>{{ restaurant.name }}</h1>
+            <p>Review the current menu and add another item.</p>
+        </div>
+    </div>
+    <div class="content-grid">
+        <div>
+            {% if itemList %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Picture</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Diet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in itemList %}
+                                <tr>
+                                    <td><strong>{{ item.name }}</strong></td>
+                                    <td><img class="table-image" src="{{ item.picture }}" alt="{{ item.name }}"></td>
+                                    <td>{{ item.description }}</td>
+                                    <td>₹{{ item.price }}</td>
+                                    <td>{% if item.vegeterian %}<span class="veg-badge">Vegetarian</span>{% else %}<span class="rating">Chef special</span>{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div>
+                        <h2>No menu items yet</h2>
+                        <p>Use the form to add the first dish.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <section class="form-card">
+            <h2>Add menu item</h2>
+            <form action="{% url 'update_menu' restaurant.id %}" method="post">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="field field-full">
+                        <label for="name">Item name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="field field-full">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" required></textarea>
+                    </div>
+                    <div class="field field-full">
+                        <label for="price">Price</label>
+                        <input type="number" id="price" name="price" step="0.01" required>
+                    </div>
+                    <div class="field field-full checkbox-row">
+                        <input type="checkbox" id="vegeterian" name="vegeterian">
+                        <label for="vegeterian">Vegetarian</label>
+                    </div>
+                    <div class="field field-full">
+                        <label for="picture">Image URL</label>
+                        <input type="url" id="picture" name="picture">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" style="width: 100%;">Add item</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+{% endblock %}

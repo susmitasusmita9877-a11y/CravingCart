@@ -1,0 +1,26 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Craving Cart | Discover your next favorite meal{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Fresh flavors, delivered</p>
+            <h1>Find your <span>happy bite.</span></h1>
+            <p>Discover great local restaurants, explore delicious menus, and build an order made exactly for you.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{% url 'open_signup' %}">Create an account</a>
+                <a class="button button-secondary" href="{% url 'open_signin' %}">I already have an account</a>
+            </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="A table with delicious restaurant dishes">
+            <div class="floating-card">
+                <span>Popular tonight</span>
+                <strong>Local favorites</strong>
+                <span>Fast, fresh &amp; nearby</span>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

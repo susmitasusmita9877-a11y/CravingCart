@@ -1,0 +1,42 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Update {{ restaurant.name }} | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Restaurant management</p>
+            <h1>Update restaurant</h1>
+            <p>Keep listing information accurate and appealing.</p>
+        </div>
+    </div>
+    <section class="form-card" style="max-width: 760px;">
+        <form action="{% url 'update_restaurant' restaurant.id %}" method="post">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Restaurant name</label>
+                    <input id="name" type="text" name="name" value="{{ restaurant.name }}" required>
+                </div>
+                <div class="field">
+                    <label for="rating">Rating</label>
+                    <input id="rating" type="number" name="rating" min="0" max="5" step="0.5" value="{{ restaurant.rating }}" required>
+                </div>
+                <div class="field field-full">
+                    <label for="picture">Picture URL</label>
+                    <input id="picture" type="url" name="picture" value="{{ restaurant.picture }}">
+                </div>
+                <div class="field field-full">
+                    <label for="cuisine">Cuisine</label>
+                    <input id="cuisine" type="text" name="cuisine" value="{{ restaurant.cuisine }}" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <a class="button button-secondary" href="{% url 'open_show_restaurant' %}">Cancel</a>
+                <button class="button button-primary" type="submit">Save changes</button>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

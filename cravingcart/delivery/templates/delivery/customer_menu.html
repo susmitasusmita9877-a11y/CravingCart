@@ -1,0 +1,60 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}{{ restaurant.name }} menu | Craving Cart{% endblock %}
+
+{% block nav_actions %}
+<a class="button button-secondary button-small" href="{% url 'show_cart' username %}">View cart</a>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">{{ restaurant.cuisine }}</p>
+            <h1>{{ restaurant.name }}</h1>
+            <p>Discover the menu and add your favorites to the cart.</p>
+        </div>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="cart-confirmation" role="status">
+                <span class="cart-confirmation-icon" aria-hidden="true">&#10003;</span>
+                <p>{{ message }}</p>
+                <a class="button button-secondary button-small" href="{% url 'show_cart' username %}">View cart</a>
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% if itemList %}
+        <section class="card-grid">
+            {% for item in itemList %}
+                <article class="card">
+                    <img class="card-image" src="{{ item.picture }}" alt="{{ item.name }}">
+                    <div class="card-body">
+                        <h2>{{ item.name }}</h2>
+                        <p>{{ item.description }}</p>
+                        <div class="card-meta">
+                            {% if item.vegeterian %}
+                                <span class="veg-badge">&#9679; Vegetarian</span>
+                            {% else %}
+                                <span class="rating">&#9679; Chef special</span>
+                            {% endif %}
+                            <strong>₹{{ item.price }}</strong>
+                        </div>
+                        <form class="add-to-cart-form" action="{% url 'add_to_cart' item.id username %}" method="post">
+                        {% csrf_token %}
+                        <button class="button button-primary" type="submit">Add to cart</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <div class="empty-state">
+            <div>
+                <h2>The menu is being prepared</h2>
+                <p>Check back soon for delicious options.</p>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

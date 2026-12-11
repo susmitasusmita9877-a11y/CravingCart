@@ -1,0 +1,47 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Restaurants | Craving Cart{% endblock %}
+
+{% block nav_actions %}
+<span class="eyebrow" style="margin: 0;">Hi, {{ username|default:"Guest" }}</span>
+{% endblock %}
+
+{% block content %}
+<main class="page">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Explore nearby</p>
+            <h1>What are you craving?</h1>
+            <p>Choose a restaurant and start building your order.</p>
+        </div>
+    </div>
+    {% if restaurantList %}
+        <section class="card-grid">
+            {% for r in restaurantList %}
+                <article class="card">
+                    <img class="card-image" src="{{ r.picture }}" alt="{{ r.name }}">
+                    <div class="card-body">
+                        <h2>{{ r.name }}</h2>
+                        <p>{{ r.cuisine }}</p>
+                        <div class="card-meta">
+                            <span class="rating">&#9733; {{ r.rating }}</span>
+                            {% if username %}
+                                <a class="button button-primary button-small" href="{% url 'view_menu' r.id username %}">View menu</a>
+                            {% else %}
+                                <a class="button button-primary button-small" href="{% url 'open_signin' %}">Sign in</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <div class="empty-state">
+            <div>
+                <h2>No restaurants yet</h2>
+                <p>New local favorites will appear here soon.</p>
+            </div>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

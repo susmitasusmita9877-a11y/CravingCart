@@ -1,0 +1,14 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Login failed | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="summary-card success-state">
+        <div class="success-icon" style="background: linear-gradient(135deg, #d66a62, #b93838); box-shadow: 0 14px 30px rgba(185,56,56,.20);">!</div>
+        <h1 style="margin: 0; color: var(--navy);">Login failed</h1>
+        <p>Please check your username and password.</p>
+        <a class="button button-primary" href="{% url 'open_signin' %}">Try again</a>
+    </section>
+</main>
+{% endblock %}

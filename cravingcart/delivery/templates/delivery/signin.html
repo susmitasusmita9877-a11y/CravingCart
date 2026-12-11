@@ -1,0 +1,44 @@
+{% extends "delivery/base.html" %}
+
+{% block title %}Sign in | Craving Cart{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <aside class="auth-aside">
+            <p class="eyebrow" style="color: #fff;">Welcome back</p>
+            <h2>Your next favorite meal is waiting.</h2>
+            <p>Sign in to browse restaurants and manage your cart.</p>
+        </aside>
+        <div class="auth-content">
+            <h1>Sign in</h1>
+            <p>Enter your account details to continue.</p>
+            <form action="{% url 'signin' %}" method="post">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="field field-full">
+                        <label for="username">Username</label>
+                        <input id="username" type="text" name="username" required autofocus>
+                    </div>
+                    <div class="field field-full">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" name="password" required>
+                    </div>
+                </div>
+                {% if error %}
+                    <p class="alert">{{ error }}</p>
+                {% endif %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="alert">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                <div class="form-actions">
+                    <a class="button button-secondary" href="{% url 'open_signup' %}">Create account</a>
+                    <button class="button button-primary" type="submit">Sign in</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+myenv/
+venv/
+.venv/
+env/
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+cravingcart/db.sqlite3
+
+# Django-generated files
+cravingcart/staticfiles/
+cravingcart/media/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

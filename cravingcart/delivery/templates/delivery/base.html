@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Craving Cart{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'index' %}" aria-label="Craving Cart home">
+                <span class="brand-mark">C</span>
+                <span class="brand-name">Craving Cart</span>
+            </a>
+            <div class="topbar-actions">
+                {% block nav_actions %}
+                    <a class="button button-secondary button-small" href="{% url 'open_signin' %}">Sign in</a>
+                    <a class="button button-primary button-small" href="{% url 'open_signup' %}">Join now</a>
+                {% endblock %}
+            </div>
+        </header>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
